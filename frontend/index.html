@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Amazon - E-commerce Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Mini Amazon</h1>
+        <nav>
+            <button id="loginBtn">Login</button>
+            <button id="registerBtn">Register</button>
+            <button id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="authSection" class="hidden">
+            <div id="loginForm" class="auth-form">
+                <h2>Login</h2>
+                <form id="loginFormData">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+                <p id="loginMessage"></p>
+            </div>
+
+            <div id="registerForm" class="auth-form hidden">
+                <h2>Register</h2>
+                <form id="registerFormData">
+                    <input type="text" id="regUsername" placeholder="Username" required>
+                    <input type="email" id="regEmail" placeholder="Email" required>
+                    <input type="password" id="regPassword" placeholder="Password" required>
+                    <select id="regRole" required>
+                        <option value="">Select Role</option>
+                        <option value="buyer">Buyer</option>
+                        <option value="seller">Seller</option>
+                    </select>
+                    <button type="submit">Register</button>
+                </form>
+                <p id="registerMessage"></p>
+            </div>
+        </section>
+
+        <section id="productsSection">
+            <h2>Available Products</h2>
+            <div id="productsContainer" class="products-grid">
+                <!-- Products will be loaded here -->
+            </div>
+        </section>
+
+        <section id="adminSection" class="hidden">
+            <h2>Admin Panel - DBMS Operations</h2>
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="crud">CRUD Operations</button>
+            </div>
+
+            <div id="crudTab" class="tab-content">
+                <h3>CRUD Operations</h3>
+                <div class="crud-buttons">
+                    <button id="createProductBtn">Create Product</button>
+                    <button id="viewProductsBtn">View All Products</button>
+                </div>
+                <div id="crudResults"></div>
+            </div>
+
+
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div id="createProductModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Create New Product</h3>
+            <form id="createProductForm">
+                <input type="text" id="productName" placeholder="Product Name" required>
+                <textarea id="productDescription" placeholder="Description" required></textarea>
+                <input type="number" id="productPrice" placeholder="Price (₹)" step="0.01" required>
+                <select id="productCategory" required>
+                    <option value="">Select Category</option>
+                </select>
+                <select id="productSeller" required>
+                    <option value="">Select Seller</option>
+                </select>
+                <button type="submit">Create Product</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Your Cart</h3>
+            <div id="cartItems"></div>
+            <div id="cartTotal">Total: ₹0</div>
+            <button id="placeOrderBtn" class="place-order-btn">Place Order</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
