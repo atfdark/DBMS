@@ -1,5 +1,5 @@
 // API Base URL
-const API_BASE = 'http://localhost:3001/api';
+const API_BASE = 'http://localhost:3002/api';
 
 // DOM Elements
 const loginBtn = document.getElementById('loginBtn');

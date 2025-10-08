@@ -2,10 +2,10 @@
   "name": "mini-amazon",
   "version": "1.0.0",
   "description": "Mini Amazon - DBMS Educational Project",
-  "main": "backend/server.js",
+  "main": "backend/server.py",
   "scripts": {
-    "start": "node backend/server.js",
-    "dev": "node backend/server.js"
+    "start": "\"C:\\Users\\alokk\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" backend/server.py",
+    "dev": "\"C:\\Users\\alokk\\AppData\\Local\\Programs\\Python\\Python312\\python.exe\" backend/server.py"
   },
   "dependencies": {
     "express": "^4.18.2",
